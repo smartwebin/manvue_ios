@@ -1,3 +1,4 @@
+import analyticsService from "@/services/analyticsService";
 import notificationService from "@/services/notificationService";
 import NetInfo from '@react-native-community/netinfo';
 import { focusManager, onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -131,6 +132,9 @@ export default function RootLayout() {
     };
 
     initFacebookSDK();
+
+    // Ensure Firebase Analytics collection is active on launch
+    analyticsService.initFirebaseAnalytics();
 
     // Setup online manager for React Native
     const unsubscribe = NetInfo.addEventListener((state) => {

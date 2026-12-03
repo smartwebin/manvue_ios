@@ -17,13 +17,14 @@ const path = require('path');
 const MIN_DEPLOYMENT_TARGET = '15.1';
 
 const POST_INSTALL_HOOK = `
-  # Fix: Force all pods to use minimum iOS deployment target
+  # Fix: Force all pods to use minimum iOS deployment target & allow non-modular includes
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
       if current && current.to_f < ${MIN_DEPLOYMENT_TARGET}.to_f
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '${MIN_DEPLOYMENT_TARGET}'
       end
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
     end
   end
 `;

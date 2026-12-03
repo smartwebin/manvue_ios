@@ -135,7 +135,8 @@
             "newArchEnabled": true,
             "bridgelessEnabled": false,
             "deploymentTarget": "15.1",
-            "useFrameworks": "dynamic"
+            "useFrameworks": "dynamic",
+            "buildReactNativeFromSource": true
           }
         }
       ],
